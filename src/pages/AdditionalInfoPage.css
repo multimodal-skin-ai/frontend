@@ -1,0 +1,228 @@
+
+/* =====================================
+   Additional Info Page - Responsive
+===================================== */
+
+.additional-page {
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: #171b25;
+  box-sizing: border-box;
+}
+
+.additional-page * {
+  box-sizing: border-box;
+}
+
+/* 상단 */
+.additional-top {
+  width: 100%;
+  padding: clamp(22px, 3vw, 36px)
+    clamp(20px, 4vw, 64px) 0;
+}
+
+.additional-back {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.additional-step {
+  font-size: clamp(12px, 1vw, 14px);
+  color: #969daa;
+}
+
+.additional-progress {
+  width: 100%;
+  height: 6px;
+  background: #eaf0fa;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 24px;
+}
+
+.additional-progress-fill {
+  width: 80%;
+  height: 100%;
+  background: #3478ff;
+  border-radius: 20px;
+}
+
+/* 본문 */
+.additional-content {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding:
+    clamp(32px, 4vw, 56px)
+    clamp(20px, 4vw, 64px);
+  flex: 1;
+}
+
+.additional-content h1 {
+  font-size: clamp(25px, 2.8vw, 36px);
+  line-height: 1.35;
+  letter-spacing: -0.04em;
+  font-weight: 750;
+  margin: 0 0 14px;
+}
+
+.additional-content > p {
+  color: #89919e;
+  font-size: clamp(13px, 1.1vw, 16px);
+  line-height: 1.8;
+  margin: 0 0 34px;
+}
+
+/* 피부 표면 특징 */
+.texture-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.5vw, 18px);
+  width: 100%;
+}
+
+.texture-card {
+  width: 100%;
+  min-width: 0;
+  min-height: 130px;
+  padding: clamp(14px, 2vw, 24px);
+  border: 1.5px solid #e6eaf1;
+  border-radius: 16px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.texture-card:hover {
+  border-color: #a9c7ff;
+  background: #f8fbff;
+}
+
+.texture-card.selected,
+.texture-card.active,
+.texture-card[aria-pressed="true"] {
+  border-color: #3478ff;
+  background: #edf4ff;
+}
+
+.texture-card span,
+.texture-card strong {
+  font-size: clamp(13px, 1.1vw, 16px);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* 지속 기간 선택 */
+.duration-section {
+  width: 100%;
+  margin-top: clamp(32px, 4vw, 52px);
+}
+
+.duration-section h2 {
+  font-size: clamp(17px, 1.4vw, 21px);
+  font-weight: 700;
+  margin: 0 0 18px;
+}
+
+.duration-select {
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  min-height: 56px;
+  padding: 0 18px;
+  border: 1.5px solid #e1e6ef;
+  border-radius: 12px;
+  background: white;
+  color: #171b25;
+  font-size: clamp(14px, 1.1vw, 16px);
+  cursor: pointer;
+}
+
+.duration-select:focus {
+  outline: none;
+  border-color: #3478ff;
+}
+
+/* 하단 버튼 */
+.additional-bottom {
+  width: 100%;
+  padding: 20px clamp(20px, 4vw, 64px)
+    max(24px, env(safe-area-inset-bottom));
+}
+
+.additional-next {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: 56px;
+  margin: 0 auto;
+  border: none;
+  border-radius: 30px;
+  background: #3478ff;
+  color: #fff;
+  font-size: clamp(14px, 1.1vw, 16px);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.additional-next:disabled {
+  background: #a9cbff;
+  cursor: not-allowed;
+}
+
+/* 태블릿 */
+@media (min-width: 768px) {
+  .texture-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .texture-card {
+    min-height: 160px;
+  }
+}
+
+/* PC */
+@media (min-width: 1024px) {
+  .texture-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .texture-card {
+    min-height: 170px;
+  }
+
+  .duration-section {
+    margin-top: 52px;
+  }
+}
+
+/* 작은 모바일 */
+@media (max-width: 359px) {
+  .texture-grid {
+    gap: 8px;
+  }
+
+  .texture-card {
+    min-height: 110px;
+    padding: 10px 8px;
+  }
+}

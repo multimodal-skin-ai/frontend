@@ -1,0 +1,327 @@
+
+/* ==========================================
+   SkinCheck AI - Symptoms Page
+   Mobile / Tablet / Desktop Responsive
+========================================== */
+
+.symptoms-page {
+  --symptom-blue: #3478ff;
+  --symptom-text: #171b25;
+  --symptom-muted: #8792a3;
+  --symptom-gutter: clamp(20px, 4vw, 56px);
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: var(--symptom-text);
+}
+
+.symptoms-page,
+.symptoms-page * {
+  box-sizing: border-box;
+}
+
+/* ========== 상단 네비게이션 ========== */
+
+.symptoms-top {
+  width: 100%;
+  padding: 24px var(--symptom-gutter) 0;
+}
+
+.symptoms-navigation {
+  width: 100%;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.symptoms-back {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #171b25;
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.symptoms-step {
+  color: var(--symptom-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.symptoms-progress {
+  width: 100%;
+  height: 6px;
+  margin-top: 20px;
+  overflow: hidden;
+  background: #e9eff8;
+  border-radius: 100px;
+}
+
+.symptoms-progress-fill {
+  width: 40%;
+  height: 100%;
+  background: var(--symptom-blue);
+  border-radius: inherit;
+}
+
+/* ========== 본문 ========== */
+
+.symptoms-body {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(32px, 4vw, 56px)
+    var(--symptom-gutter) 48px;
+  flex: 1 0 auto;
+}
+
+.symptoms-body h1 {
+  margin: 0 0 12px;
+  color: var(--symptom-text);
+  font-size: clamp(26px, 2.7vw, 36px);
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: -0.045em;
+  word-break: keep-all;
+}
+
+.symptoms-body > p {
+  margin: 0 0 clamp(28px, 3vw, 40px);
+  color: var(--symptom-muted);
+  font-size: clamp(14px, 1.25vw, 17px);
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+/* ========== 증상 선택 카드 ========== */
+
+.symptoms-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 18px);
+}
+
+.symptom-card {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  min-height: 132px;
+  padding: 20px 12px;
+  border: 1.5px solid #e1e7f0;
+  border-radius: 16px;
+  background: #fff;
+  color: #202634;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.symptom-card:hover {
+  background: #f8fbff;
+  border-color: #b3ccff;
+}
+
+.symptom-card.selected,
+.symptom-card[aria-pressed="true"] {
+  background: #edf4ff;
+  border-color: var(--symptom-blue);
+  box-shadow: inset 0 0 0 0.5px var(--symptom-blue);
+}
+
+.symptom-card:focus-visible {
+  outline: 3px solid #a8c7ff;
+  outline-offset: 3px;
+}
+
+.symptom-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  font-size: clamp(24px, 2vw, 30px);
+  line-height: 1;
+}
+
+.symptom-label {
+  font-size: clamp(14px, 1.2vw, 17px);
+  font-weight: 600;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* ========== 하단 버튼 ========== */
+
+.symptoms-footer {
+  width: 100%;
+  padding: 20px var(--symptom-gutter)
+    max(28px, env(safe-area-inset-bottom));
+  margin-top: auto;
+}
+
+.symptoms-next {
+  width: 100%;
+  max-width: 520px;
+  min-height: 56px;
+  margin: 0 auto;
+  display: block;
+  border: none;
+  border-radius: 100px;
+  background: var(--symptom-blue);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.symptoms-next:hover:not(:disabled) {
+  background: #2467e8;
+}
+
+.symptoms-next:disabled {
+  background: #a9cbff;
+  cursor: not-allowed;
+}
+
+/* ========== 모바일 ========== */
+
+@media (max-width: 767px) {
+  .symptoms-page {
+    --symptom-gutter: 20px;
+  }
+
+  .symptoms-top {
+    padding-top: 18px;
+  }
+
+  .symptoms-body {
+    padding-top: 36px;
+    padding-bottom: 32px;
+  }
+
+  .symptoms-body h1 {
+    font-size: 26px;
+  }
+
+  .symptoms-body > p {
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
+
+  .symptoms-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .symptom-card {
+    min-height: 124px;
+    padding: 16px 10px;
+    gap: 12px;
+  }
+
+  .symptom-icon {
+    font-size: 25px;
+  }
+
+  .symptom-label {
+    font-size: 14px;
+  }
+
+  .symptoms-next {
+    min-height: 54px;
+  }
+}
+
+/* ========== 태블릿 ========== */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .symptoms-page {
+    --symptom-gutter: 40px;
+  }
+
+  .symptoms-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .symptom-card {
+    min-height: 150px;
+  }
+}
+
+/* ========== 데스크톱 ========== */
+
+@media (min-width: 1024px) {
+  .symptoms-page {
+    --symptom-gutter: clamp(48px, 5vw, 64px);
+  }
+
+  .symptoms-top {
+    padding-top: 30px;
+  }
+
+  .symptoms-body {
+    padding-top: 52px;
+  }
+
+  .symptoms-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .symptom-card {
+    min-height: 164px;
+  }
+
+  .symptoms-footer {
+    padding-bottom: 36px;
+  }
+}
+
+/* ========== 작은 모바일 ========== */
+
+@media (max-width: 359px) {
+  .symptoms-page {
+    --symptom-gutter: 16px;
+  }
+
+  .symptoms-grid {
+    gap: 9px;
+  }
+
+  .symptom-card {
+    min-height: 115px;
+    padding: 12px 8px;
+  }
+
+  .symptom-label {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .symptom-card,
+  .symptoms-next {
+    transition: none;
+  }
+}
