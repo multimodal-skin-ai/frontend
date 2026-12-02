@@ -1,14 +1,14 @@
-
 /* ==========================================
-   SkinCheck AI - Body Parts Page
-   Mobile / Tablet / Desktop Responsive
+   RESKUE - Body Parts Page
+   Responsive Design
 ========================================== */
 
 .bodyparts-page {
   --bodypart-blue: #3478ff;
   --bodypart-text: #171b25;
   --bodypart-muted: #8792a3;
-  --bodypart-gutter: clamp(20px, 4vw, 56px);
+  --bodypart-gutter: clamp(20px, 5vw, 64px);
+  --bodypart-icon-size: clamp(40px, 4.5vw, 56px);
 
   width: 100%;
   min-width: 0;
@@ -28,24 +28,26 @@
 
 .bodyparts-top {
   width: 100%;
-  padding: 24px var(--bodypart-gutter) 0;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(18px, 3vw, 30px)
+    var(--bodypart-gutter) 0;
 }
 
 .bodyparts-navigation {
-  width: 100%;
-  min-height: 40px;
   display: flex;
   align-items: center;
   gap: 12px;
+  min-height: 44px;
 }
 
 .bodyparts-back {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: none;
   background: transparent;
-  color: #171b25;
+  color: var(--bodypart-text);
   font-size: 32px;
   line-height: 1;
   cursor: pointer;
@@ -56,7 +58,7 @@
 
 .bodyparts-step {
   color: var(--bodypart-muted);
-  font-size: 14px;
+  font-size: clamp(14px, 1.2vw, 16px);
   font-weight: 500;
 }
 
@@ -83,14 +85,14 @@
   max-width: 1080px;
   margin: 0 auto;
   padding: clamp(32px, 4vw, 56px)
-    var(--bodypart-gutter) 48px;
+    var(--bodypart-gutter) 40px;
   flex: 1 0 auto;
 }
 
 .bodyparts-body h1 {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   color: var(--bodypart-text);
-  font-size: clamp(26px, 2.7vw, 36px);
+  font-size: clamp(26px, 3vw, 36px);
   font-weight: 750;
   line-height: 1.35;
   letter-spacing: -0.045em;
@@ -100,53 +102,64 @@
 .bodyparts-body > p {
   margin: 0 0 clamp(28px, 3vw, 40px);
   color: var(--bodypart-muted);
-  font-size: clamp(14px, 1.25vw, 17px);
+  font-size: clamp(15px, 1.4vw, 18px);
   line-height: 1.7;
   word-break: keep-all;
 }
 
-/* ========== 발생 부위 카드 ========== */
+/* ========== 카드 그리드 ========== */
 
 .bodyparts-grid {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(12px, 1.5vw, 18px);
+  gap: clamp(12px, 1.5vw, 20px);
 }
+
+/* ========== 신체 부위 선택 카드 ========== */
 
 .bodypart-card {
   appearance: none;
   width: 100%;
   min-width: 0;
-  min-height: 120px;
-  padding: 18px 12px;
+  min-height: 124px;
+  padding: 20px 12px;
   border: 1.5px solid #e1e7f0;
   border-radius: 16px;
   background: #fff;
   color: #202634;
+  font-family: inherit;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: clamp(12px, 1.5vw, 18px);
+
   text-align: center;
   cursor: pointer;
+
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
     box-shadow 0.2s ease;
 }
 
-.bodypart-card:hover {
-  background: #f8fbff;
-  border-color: #b3ccff;
+@media (hover: hover) {
+  .bodypart-card:hover {
+    background: #f8fbff;
+    border-color: #b3ccff;
+  }
 }
+
+/* 선택 상태 */
 
 .bodypart-card.selected,
 .bodypart-card[aria-pressed="true"] {
   background: #edf4ff;
   border-color: var(--bodypart-blue);
   box-shadow: inset 0 0 0 0.5px var(--bodypart-blue);
+  color: var(--bodypart-blue);
 }
 
 .bodypart-card:focus-visible {
@@ -154,18 +167,23 @@
   outline-offset: 3px;
 }
 
-.bodypart-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 28px;
-  font-size: clamp(24px, 2vw, 30px);
-  line-height: 1;
+/* ========== SVG 아이콘 ========== */
+
+.bodypart-card .bodypart-icon {
+  display: block;
+  width: var(--bodypart-icon-size);
+  height: var(--bodypart-icon-size);
+  object-fit: contain;
+  flex-shrink: 0;
+  user-select: none;
+  pointer-events: none;
 }
 
-.bodypart-label {
-  font-size: clamp(14px, 1.2vw, 17px);
-  font-weight: 600;
+/* 카드 텍스트 */
+
+.bodypart-card .bodypart-label {
+  font-size: clamp(15px, 1.4vw, 18px);
+  font-weight: 500;
   line-height: 1.5;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -175,9 +193,10 @@
 
 .bodyparts-footer {
   width: 100%;
+  max-width: 1080px;
   padding: 20px var(--bodypart-gutter)
     max(28px, env(safe-area-inset-bottom));
-  margin-top: auto;
+  margin: auto auto 0;
 }
 
 .bodyparts-next {
@@ -190,7 +209,8 @@
   border-radius: 100px;
   background: var(--bodypart-blue);
   color: #fff;
-  font-size: 16px;
+  font-family: inherit;
+  font-size: clamp(16px, 1.3vw, 18px);
   font-weight: 700;
   cursor: pointer;
   transition: background-color 0.2s ease;
@@ -210,24 +230,12 @@
 @media (max-width: 767px) {
   .bodyparts-page {
     --bodypart-gutter: 20px;
-  }
-
-  .bodyparts-top {
-    padding-top: 18px;
+    --bodypart-icon-size: 40px;
   }
 
   .bodyparts-body {
     padding-top: 36px;
     padding-bottom: 32px;
-  }
-
-  .bodyparts-body h1 {
-    font-size: 26px;
-  }
-
-  .bodyparts-body > p {
-    font-size: 14px;
-    margin-bottom: 28px;
   }
 
   .bodyparts-grid {
@@ -236,17 +244,9 @@
   }
 
   .bodypart-card {
-    min-height: 112px;
-    padding: 14px 10px;
-    gap: 10px;
-  }
-
-  .bodypart-icon {
-    font-size: 25px;
-  }
-
-  .bodypart-label {
-    font-size: 14px;
+    min-height: 124px;
+    padding: 16px 10px;
+    gap: 12px;
   }
 
   .bodyparts-next {
@@ -259,6 +259,11 @@
 @media (min-width: 768px) and (max-width: 1023px) {
   .bodyparts-page {
     --bodypart-gutter: 40px;
+    --bodypart-icon-size: 48px;
+  }
+
+  .bodyparts-body h1 {
+    font-size: 32px;
   }
 
   .bodyparts-grid {
@@ -266,7 +271,11 @@
   }
 
   .bodypart-card {
-    min-height: 140px;
+    min-height: 150px;
+  }
+
+  .bodypart-card .bodypart-label {
+    font-size: 16px;
   }
 }
 
@@ -275,14 +284,15 @@
 @media (min-width: 1024px) {
   .bodyparts-page {
     --bodypart-gutter: clamp(48px, 5vw, 64px);
-  }
-
-  .bodyparts-top {
-    padding-top: 30px;
+    --bodypart-icon-size: 56px;
   }
 
   .bodyparts-body {
     padding-top: 52px;
+  }
+
+  .bodyparts-body h1 {
+    font-size: 36px;
   }
 
   .bodyparts-grid {
@@ -290,7 +300,11 @@
   }
 
   .bodypart-card {
-    min-height: 150px;
+    min-height: 164px;
+  }
+
+  .bodypart-card .bodypart-label {
+    font-size: 18px;
   }
 
   .bodyparts-footer {
@@ -303,6 +317,7 @@
 @media (max-width: 359px) {
   .bodyparts-page {
     --bodypart-gutter: 16px;
+    --bodypart-icon-size: 36px;
   }
 
   .bodyparts-grid {
@@ -310,14 +325,16 @@
   }
 
   .bodypart-card {
-    min-height: 105px;
+    min-height: 115px;
     padding: 12px 8px;
   }
 
-  .bodypart-label {
-    font-size: 13px;
+  .bodypart-card .bodypart-label {
+    font-size: 14px;
   }
 }
+
+/* ========== 접근성 ========== */
 
 @media (prefers-reduced-motion: reduce) {
   .bodypart-card,

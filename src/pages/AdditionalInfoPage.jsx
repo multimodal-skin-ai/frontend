@@ -1,11 +1,26 @@
-import { useState } from "react";
 import "./AdditionalInfoPage.css";
 
 const textureOptions = [
-  { id: "textures_flat", label: "평평함", icon: "○" },
-  { id: "textures_fluid_filled", label: "고름 / 물집", icon: "♧" },
-  { id: "textures_raised_or_bumpy", label: "솟아오름, 울퉁불퉁함", icon: "⌁" },
-  { id: "textures_rough_or_flaky", label: "거칠거칠, 각질", icon: "≋" },
+  {
+    id: "textures_flat",
+    label: "평평함",
+    icon: "flat.svg",
+  },
+  {
+    id: "textures_fluid_filled",
+    label: "고름 / 물집",
+    icon: "pus.svg",
+  },
+  {
+    id: "textures_raised_or_bumpy",
+    label: "솟아오름, 울퉁불퉁함",
+    icon: "bumpy.svg",
+  },
+  {
+    id: "textures_rough_or_flaky",
+    label: "거칠거칠, 각질",
+    icon: "rough.svg",
+  },
 ];
 
 const durationOptions = [
@@ -21,9 +36,9 @@ const durationOptions = [
 ];
 
 export default function AdditionalInfoPage({
-  selectedTextures,
+  selectedTextures = [],
   onTexturesChange,
-  duration,
+  duration = "",
   onDurationChange,
   onNext,
   onBack,
@@ -39,26 +54,29 @@ export default function AdditionalInfoPage({
   return (
     <div className="additional-page">
       <div className="additional-top">
-        <button
-          type="button"
-          className="additional-back"
-          onClick={onBack}
-          aria-label="이전 단계"
-        >
-          ‹
-        </button>
-        <span className="additional-step">4/5</span>
-      </div>
+        <div className="additional-navigation">
+          <button
+            type="button"
+            className="additional-back"
+            onClick={onBack}
+            aria-label="이전 단계"
+          >
+            ‹
+          </button>
 
-      <div className="additional-progress">
-        <div className="additional-progress-fill" />
+          <span className="additional-step">4/5</span>
+        </div>
+
+        <div className="additional-progress">
+          <div className="additional-progress-fill" />
+        </div>
       </div>
 
       <div className="additional-content">
         <h1>추가 정보를 선택해 주세요.</h1>
+
         <p className="additional-description">
           피부 표면의 특징과 증상이 지속된 기간을
-          <br />
           선택해 주세요.
         </p>
 
@@ -69,18 +87,33 @@ export default function AdditionalInfoPage({
 
           <div className="texture-grid">
             {textureOptions.map((option) => {
-              const isSelected = selectedTextures.includes(option.id);
+              const isSelected =
+                selectedTextures.includes(option.id);
+
+              const iconFolder = isSelected
+                ? "svg_selected"
+                : "svg_default";
 
               return (
                 <button
                   type="button"
                   key={option.id}
-                  className={`texture-card ${isSelected ? "selected" : ""}`}
+                  className={`texture-card ${
+                    isSelected ? "selected" : ""
+                  }`}
                   onClick={() => toggleTexture(option.id)}
                   aria-pressed={isSelected}
                 >
-                  <span className="texture-icon">{option.icon}</span>
-                  <span>{option.label}</span>
+                  <img
+                    className="texture-icon"
+                    src={`${import.meta.env.BASE_URL}icons/${iconFolder}/${option.icon}`}
+                    alt=""
+                    draggable={false}
+                  />
+
+                  <span className="texture-label">
+                    {option.label}
+                  </span>
                 </button>
               );
             })}
@@ -88,19 +121,27 @@ export default function AdditionalInfoPage({
         </section>
 
         <section className="additional-section duration-section">
-          <h2>증상이 얼마나 지속됐나요?</h2>
+          <h2 id="duration-heading">
+            증상이 얼마나 지속됐나요?
+          </h2>
 
           <select
             className="duration-select"
             value={duration}
-            onChange={(event) => onDurationChange(event.target.value)}
+            aria-labelledby="duration-heading"
+            onChange={(event) =>
+              onDurationChange(event.target.value)
+            }
           >
             <option value="" disabled>
               지속 기간을 선택해 주세요
             </option>
 
             {durationOptions.map((option) => (
-              <option key={option.value} value={option.value}>
+              <option
+                key={option.value}
+                value={option.value}
+              >
                 {option.label}
               </option>
             ))}

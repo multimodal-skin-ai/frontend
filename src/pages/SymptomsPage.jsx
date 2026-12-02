@@ -1,14 +1,13 @@
-
 import "./SymptomsPage.css";
 
 const symptoms = [
-  { id: "bleeding", icon: "🩸", label: "출혈" },
-  { id: "increasing_size", icon: "↗", label: "크기 커짐 (확대)" },
-  { id: "darkening", icon: "◉", label: "색이 어두워짐" },
-  { id: "itching", icon: "≋", label: "가려움" },
-  { id: "burning", icon: "♨", label: "화끈거림" },
-  { id: "pain", icon: "ϟ", label: "통증" },
-  { id: "no_relevant_experience", icon: "○", label: "해당 증상 없음" },
+  { id: "bleeding", icon: "bleeding.svg", label: "출혈" },
+  { id: "increasing_size", icon: "growing.svg", label: "크기 커짐 (확대)" },
+  { id: "darkening", icon: "darkening.svg", label: "색이 어두워짐" },
+  { id: "itching", icon: "itching.svg", label: "가려움" },
+  { id: "burning", icon: "burning.svg", label: "화끈거림" },
+  { id: "pain", icon: "pain.svg", label: "통증" },
+  { id: "no_relevant_experience", icon: null, label: "해당 증상 없음" },
 ];
 
 function SymptomsPage({
@@ -19,9 +18,7 @@ function SymptomsPage({
 }) {
   const toggleSymptom = (id) => {
     if (id === "no_relevant_experience") {
-      onChange(
-        selected.includes(id) ? [] : [id]
-      );
+      onChange(selected.includes(id) ? [] : [id]);
       return;
     }
 
@@ -48,6 +45,7 @@ function SymptomsPage({
           >
             ‹
           </button>
+
           <span className="symptoms-step">2/5</span>
         </div>
 
@@ -64,6 +62,10 @@ function SymptomsPage({
           {symptoms.map((symptom) => {
             const isSelected = selected.includes(symptom.id);
 
+            const iconFolder = isSelected
+              ? "svg_selected"
+              : "svg_default";
+
             return (
               <button
                 key={symptom.id}
@@ -74,9 +76,19 @@ function SymptomsPage({
                 onClick={() => toggleSymptom(symptom.id)}
                 aria-pressed={isSelected}
               >
-                <span className="symptom-icon">
-                  {symptom.icon}
-                </span>
+                {symptom.icon ? (
+                  <img
+                    className="symptom-icon"
+                    src={`${import.meta.env.BASE_URL}icons/${iconFolder}/${symptom.icon}`}
+                    alt=""
+                    draggable={false}
+                  />
+                ) : (
+                  <span className="symptom-none-icon">
+                    ○
+                  </span>
+                )}
+
                 <span className="symptom-label">
                   {symptom.label}
                 </span>

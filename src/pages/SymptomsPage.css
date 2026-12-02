@@ -1,14 +1,14 @@
-
 /* ==========================================
-   SkinCheck AI - Symptoms Page
-   Mobile / Tablet / Desktop Responsive
+   RESKUE - Symptoms Page
+   Responsive Design
 ========================================== */
 
 .symptoms-page {
   --symptom-blue: #3478ff;
   --symptom-text: #171b25;
   --symptom-muted: #8792a3;
-  --symptom-gutter: clamp(20px, 4vw, 56px);
+  --symptom-gutter: clamp(20px, 5vw, 64px);
+  --symptom-icon-size: clamp(40px, 4.5vw, 56px);
 
   width: 100%;
   min-width: 0;
@@ -28,24 +28,26 @@
 
 .symptoms-top {
   width: 100%;
-  padding: 24px var(--symptom-gutter) 0;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(18px, 3vw, 30px)
+    var(--symptom-gutter) 0;
 }
 
 .symptoms-navigation {
-  width: 100%;
-  min-height: 40px;
   display: flex;
   align-items: center;
   gap: 12px;
+  min-height: 44px;
 }
 
 .symptoms-back {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: none;
   background: transparent;
-  color: #171b25;
+  color: var(--symptom-text);
   font-size: 32px;
   line-height: 1;
   cursor: pointer;
@@ -56,7 +58,7 @@
 
 .symptoms-step {
   color: var(--symptom-muted);
-  font-size: 14px;
+  font-size: clamp(14px, 1.2vw, 16px);
   font-weight: 500;
 }
 
@@ -83,14 +85,14 @@
   max-width: 1080px;
   margin: 0 auto;
   padding: clamp(32px, 4vw, 56px)
-    var(--symptom-gutter) 48px;
+    var(--symptom-gutter) 40px;
   flex: 1 0 auto;
 }
 
 .symptoms-body h1 {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   color: var(--symptom-text);
-  font-size: clamp(26px, 2.7vw, 36px);
+  font-size: clamp(26px, 3vw, 36px);
   font-weight: 750;
   line-height: 1.35;
   letter-spacing: -0.045em;
@@ -100,53 +102,64 @@
 .symptoms-body > p {
   margin: 0 0 clamp(28px, 3vw, 40px);
   color: var(--symptom-muted);
-  font-size: clamp(14px, 1.25vw, 17px);
+  font-size: clamp(15px, 1.4vw, 18px);
   line-height: 1.7;
   word-break: keep-all;
 }
 
-/* ========== 증상 선택 카드 ========== */
+/* ========== 카드 그리드 ========== */
 
 .symptoms-grid {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(12px, 1.5vw, 18px);
+  gap: clamp(12px, 1.5vw, 20px);
 }
+
+/* ========== 증상 선택 카드 ========== */
 
 .symptom-card {
   appearance: none;
   width: 100%;
   min-width: 0;
-  min-height: 132px;
+  min-height: 124px;
   padding: 20px 12px;
   border: 1.5px solid #e1e7f0;
   border-radius: 16px;
   background: #fff;
   color: #202634;
+  font-family: inherit;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: clamp(12px, 1.5vw, 18px);
+
   text-align: center;
   cursor: pointer;
+
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
     box-shadow 0.2s ease;
 }
 
-.symptom-card:hover {
-  background: #f8fbff;
-  border-color: #b3ccff;
+@media (hover: hover) {
+  .symptom-card:hover {
+    background: #f8fbff;
+    border-color: #b3ccff;
+  }
 }
+
+/* 선택된 카드 */
 
 .symptom-card.selected,
 .symptom-card[aria-pressed="true"] {
   background: #edf4ff;
   border-color: var(--symptom-blue);
   box-shadow: inset 0 0 0 0.5px var(--symptom-blue);
+  color: var(--symptom-blue);
 }
 
 .symptom-card:focus-visible {
@@ -154,18 +167,42 @@
   outline-offset: 3px;
 }
 
-.symptom-icon {
+/* ========== SVG 아이콘 ========== */
+
+.symptom-card .symptom-icon {
+  display: block;
+  width: var(--symptom-icon-size);
+  height: var(--symptom-icon-size);
+  object-fit: contain;
+  flex-shrink: 0;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* 해당 증상 없음 아이콘 */
+
+.symptom-card .symptom-none-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 28px;
-  font-size: clamp(24px, 2vw, 30px);
+  width: var(--symptom-icon-size);
+  height: var(--symptom-icon-size);
+  font-size: var(--symptom-icon-size);
+  font-weight: 400;
+  color: #89919e;
   line-height: 1;
+  flex-shrink: 0;
 }
 
-.symptom-label {
-  font-size: clamp(14px, 1.2vw, 17px);
-  font-weight: 600;
+.symptom-card.selected .symptom-none-icon {
+  color: var(--symptom-blue);
+}
+
+/* 카드 텍스트 */
+
+.symptom-card .symptom-label {
+  font-size: clamp(15px, 1.4vw, 18px);
+  font-weight: 500;
   line-height: 1.5;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -175,9 +212,10 @@
 
 .symptoms-footer {
   width: 100%;
+  max-width: 1080px;
   padding: 20px var(--symptom-gutter)
     max(28px, env(safe-area-inset-bottom));
-  margin-top: auto;
+  margin: auto auto 0;
 }
 
 .symptoms-next {
@@ -190,7 +228,8 @@
   border-radius: 100px;
   background: var(--symptom-blue);
   color: #fff;
-  font-size: 16px;
+  font-family: inherit;
+  font-size: clamp(16px, 1.3vw, 18px);
   font-weight: 700;
   cursor: pointer;
   transition: background-color 0.2s ease;
@@ -210,24 +249,12 @@
 @media (max-width: 767px) {
   .symptoms-page {
     --symptom-gutter: 20px;
-  }
-
-  .symptoms-top {
-    padding-top: 18px;
+    --symptom-icon-size: 40px;
   }
 
   .symptoms-body {
     padding-top: 36px;
     padding-bottom: 32px;
-  }
-
-  .symptoms-body h1 {
-    font-size: 26px;
-  }
-
-  .symptoms-body > p {
-    font-size: 14px;
-    margin-bottom: 28px;
   }
 
   .symptoms-grid {
@@ -241,14 +268,6 @@
     gap: 12px;
   }
 
-  .symptom-icon {
-    font-size: 25px;
-  }
-
-  .symptom-label {
-    font-size: 14px;
-  }
-
   .symptoms-next {
     min-height: 54px;
   }
@@ -259,6 +278,11 @@
 @media (min-width: 768px) and (max-width: 1023px) {
   .symptoms-page {
     --symptom-gutter: 40px;
+    --symptom-icon-size: 48px;
+  }
+
+  .symptoms-body h1 {
+    font-size: 32px;
   }
 
   .symptoms-grid {
@@ -268,6 +292,10 @@
   .symptom-card {
     min-height: 150px;
   }
+
+  .symptom-card .symptom-label {
+    font-size: 16px;
+  }
 }
 
 /* ========== 데스크톱 ========== */
@@ -275,14 +303,15 @@
 @media (min-width: 1024px) {
   .symptoms-page {
     --symptom-gutter: clamp(48px, 5vw, 64px);
-  }
-
-  .symptoms-top {
-    padding-top: 30px;
+    --symptom-icon-size: 56px;
   }
 
   .symptoms-body {
     padding-top: 52px;
+  }
+
+  .symptoms-body h1 {
+    font-size: 36px;
   }
 
   .symptoms-grid {
@@ -291,6 +320,10 @@
 
   .symptom-card {
     min-height: 164px;
+  }
+
+  .symptom-card .symptom-label {
+    font-size: 18px;
   }
 
   .symptoms-footer {
@@ -303,6 +336,7 @@
 @media (max-width: 359px) {
   .symptoms-page {
     --symptom-gutter: 16px;
+    --symptom-icon-size: 36px;
   }
 
   .symptoms-grid {
@@ -314,10 +348,12 @@
     padding: 12px 8px;
   }
 
-  .symptom-label {
-    font-size: 13px;
+  .symptom-card .symptom-label {
+    font-size: 14px;
   }
 }
+
+/* ========== 접근성 ========== */
 
 @media (prefers-reduced-motion: reduce) {
   .symptom-card,

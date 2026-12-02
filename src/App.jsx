@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import SymptomsPage from "./pages/SymptomsPage";
@@ -21,6 +20,8 @@ function App() {
   const [selectedTextures, setSelectedTextures] = useState([]);
   const [duration, setDuration] = useState("");
 
+  /* 이미지 미리보기 */
+
   useEffect(() => {
     if (!image) {
       setImagePreview(null);
@@ -29,11 +30,15 @@ function App() {
 
     const url = URL.createObjectURL(image);
     setImagePreview(url);
+
     return () => URL.revokeObjectURL(url);
   }, [image]);
 
+  /* 이미지 업로드 */
+
   const handleImageChange = (event) => {
     const file = event.target.files?.[0];
+
     if (!file) return;
 
     if (!["image/jpeg", "image/png"].includes(file.type)) {
@@ -51,9 +56,15 @@ function App() {
     setImage(file);
   };
 
+  /* 분석 시작 */
+
   const handleStartAnalysis = () => {
-    if (!image || !duration || selectedSymptoms.length === 0 ||
-        selectedBodyParts.length === 0) {
+    if (
+      !image ||
+      !duration ||
+      selectedSymptoms.length === 0 ||
+      selectedBodyParts.length === 0
+    ) {
       alert("필수 정보를 모두 입력해 주세요.");
       return;
     }
@@ -69,9 +80,13 @@ function App() {
     setStep(5);
   };
 
+  /* 로딩 완료 */
+
   const handleLoadingComplete = useCallback(() => {
     setStep(6);
   }, []);
+
+  /* 처음부터 다시 시작 */
 
   const handleRestart = () => {
     setStep(1);
@@ -89,10 +104,30 @@ function App() {
   return (
     <div className="app">
       <main className="phone">
+
+        {/* STEP 1 - 사진 업로드 */}
+
         {step === 1 && (
           <>
             <header className="header">
-              <span className="brand">✧ SkinCheck AI</span>
+              <img
+                className="brand-logo"
+                src={`${import.meta.env.BASE_URL}reskue-logo.svg`}
+                alt="RESKUE"
+                draggable={false}
+                style={{
+                  width: "100px",
+                  height: "28px",
+                  maxWidth: "100px",
+                  maxHeight: "28px",
+                  objectFit: "contain",
+                  objectPosition: "left center",
+                  display: "block",
+                  flexShrink: 0,
+                  margin: 0,
+                  padding: 0,
+                }}
+              />
             </header>
 
             <section className="content">
@@ -130,7 +165,9 @@ function App() {
                 ) : (
                   <>
                     <div className="upload-icon">＋</div>
+
                     <strong>피부 사진 업로드</strong>
+
                     <small>JPG, PNG</small>
                     <small>최대 10MB</small>
                   </>
@@ -139,6 +176,7 @@ function App() {
 
               <div className="tip">
                 <span className="tip-icon">✦</span>
+
                 <div>
                   <strong>이런 사진이 좋아요</strong>
                   <p>✓ 병변이 잘 보이도록 촬영</p>
@@ -161,6 +199,8 @@ function App() {
           </>
         )}
 
+        {/* STEP 2 - 증상 선택 */}
+
         {step === 2 && (
           <SymptomsPage
             selected={selectedSymptoms}
@@ -170,6 +210,8 @@ function App() {
           />
         )}
 
+        {/* STEP 3 - 발생 부위 선택 */}
+
         {step === 3 && (
           <BodyPartsPage
             selected={selectedBodyParts}
@@ -178,6 +220,8 @@ function App() {
             onBack={() => setStep(2)}
           />
         )}
+
+        {/* STEP 4 - 추가 정보 선택 */}
 
         {step === 4 && (
           <AdditionalInfoPage
@@ -190,9 +234,15 @@ function App() {
           />
         )}
 
+        {/* STEP 5 - 분석 로딩 */}
+
         {step === 5 && (
-          <LoadingPage onComplete={handleLoadingComplete} />
+          <LoadingPage
+            onComplete={handleLoadingComplete}
+          />
         )}
+
+        {/* STEP 6 - 분석 결과 */}
 
         {step === 6 && (
           <ResultPage
@@ -200,6 +250,7 @@ function App() {
             onRestart={handleRestart}
           />
         )}
+
       </main>
     </div>
   );

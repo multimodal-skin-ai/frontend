@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import "./LoadingPage.css";
 
@@ -6,7 +5,8 @@ function LoadingPage({ onComplete }) {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    // 임시 데모용 로딩 (실제 AI 분석은 아직 연결되지 않음)
+    // 임시 데모용 로딩
+    // 실제 AI 분석은 아직 연결되지 않음
     const startedAt = Date.now();
     const duration = 3500;
 
@@ -31,7 +31,12 @@ function LoadingPage({ onComplete }) {
   return (
     <div className="loading-page">
       <header className="loading-header">
-        <span className="loading-brand">✧ SkinCheck AI</span>
+        <img
+          className="loading-brand-logo"
+          src={`${import.meta.env.BASE_URL}reskue-logo.svg`}
+          alt="RESKUE"
+          draggable={false}
+        />
       </header>
 
       <div className="loading-content">
@@ -42,6 +47,7 @@ function LoadingPage({ onComplete }) {
         </div>
 
         <h1>피부 상태를 분석하고 있어요</h1>
+
         <p>
           입력한 사진과 증상 정보를 바탕으로
           <br />
