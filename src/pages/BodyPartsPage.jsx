@@ -1,18 +1,66 @@
 import "./BodyPartsPage.css";
 
 const bodyParts = [
-  { id: "head_or_neck", icon: "face.svg", label: "얼굴 / 두피 / 목" },
-  { id: "torso_front", icon: "chest.svg", label: "가슴 / 배" },
-  { id: "torso_back", icon: "back.svg", label: "등" },
-  { id: "arm", icon: "arm.svg", label: "팔" },
-  { id: "palm", icon: "hand.svg", label: "손바닥" },
-  { id: "back_of_hand", icon: "hand.svg", label: "손등" },
-  { id: "leg", icon: "leg.svg", label: "다리" },
-  { id: "foot_top_or_side", icon: "foot.svg", label: "발등 / 발 옆면" },
-  { id: "foot_sole", icon: "foot.svg", label: "발바닥" },
-  { id: "buttocks", icon: "other.svg", label: "엉덩이" },
-  { id: "genitalia_or_groin", icon: "groin.svg", label: "생식기 / 사타구니" },
-  { id: "other", icon: "other.svg", label: "기타 부위" },
+  {
+    id: "head_or_neck",
+    icon: "face.svg",
+    label: "얼굴 / 두피 / 목",
+  },
+  {
+    id: "torso_front",
+    icon: "chest.svg",
+    label: "가슴 / 배",
+  },
+  {
+    id: "torso_back",
+    icon: "back.svg",
+    label: "등",
+  },
+  {
+    id: "arm",
+    icon: "arm.svg",
+    label: "팔",
+  },
+  {
+    id: "palm",
+    icon: "hand.svg",
+    label: "손바닥",
+  },
+  {
+    id: "back_of_hand",
+    icon: "hand_back.svg",
+    label: "손등",
+  },
+  {
+    id: "leg",
+    icon: "leg.svg",
+    label: "다리",
+  },
+  {
+    id: "foot_top_or_side",
+    icon: "foot.svg",
+    label: "발등 / 발 옆면",
+  },
+  {
+    id: "foot_sole",
+    icon: "sole.svg",
+    label: "발바닥",
+  },
+  {
+    id: "buttocks",
+    icon: "buttocks.svg",
+    label: "엉덩이",
+  },
+  {
+    id: "genitalia_or_groin",
+    icon: "groin.svg",
+    label: "생식기 / 사타구니",
+  },
+  {
+    id: "other",
+    icon: "other.svg",
+    label: "기타 부위",
+  },
 ];
 
 function BodyPartsPage({
