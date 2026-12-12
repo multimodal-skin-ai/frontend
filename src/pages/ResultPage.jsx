@@ -32,7 +32,11 @@ export default function ResultPage({ image, result, onRestart }) {
             <div className="result-image-box">
               {result.heatmapUrl ? <img src={result.heatmapUrl} alt="모델 예측에 기여한 이미지 영역" /> :
                 <span>{result.explanationStatus === "failed" ? "시각화 생성 실패" : "시각화 미생성"}</span>}
-              <small>{result.explanationMethod === "occlusion_sensitivity" ? "Occlusion Sensitivity" : "모델 설명 시각화"}</small>
+              <small>
+                {result.heatmapUrl && result.explanationModel === "derm_top10"
+                  ? `이미지 단독 모델 기준 · 시각화 대상: ${result.explanationTarget}`
+                  : "모델 설명 시각화"}
+              </small>
             </div>
           </div>
         </div>
@@ -57,7 +61,7 @@ export default function ResultPage({ image, result, onRestart }) {
         <div className="result-notice">
           <strong>안내사항 · {result.numClasses}개 클래스 연구용 모델</strong>
           <p>이 결과는 연구용 AI 모델의 예측 점수이며, 실제 의료 진단이나 질환 발생 확률이 아닙니다. 분류 대상 이외의 질환도 있을 수 있습니다. 증상이 지속되거나 악화되면 의료 전문가와 상담해 주세요.</p>
-          {result.heatmapUrl && <p>시각화는 모델 판단에 영향을 준 부분을 나타내며 실제 병변의 위치를 확정하지 않아요.</p>}
+          {result.heatmapUrl && <p>시각화는 이미지 단독 모델이 대상 질환을 평가할 때 영향을 받은 영역을 보여줘요. 실제 병변의 위치를 확정하지 않아요.</p>}
         </div>
       </div>
       <footer className="result-footer"><button type="button" onClick={onRestart}>처음부터 다시하기</button></footer>
